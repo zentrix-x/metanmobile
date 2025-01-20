@@ -32,8 +32,8 @@ import com.ngapp.metanmobile.core.ui.ShareManager
 import com.ngapp.metanmobile.feature.stations.detail.navigation.StationDetailNavigation
 import com.ngapp.metanmobile.feature.stations.detail.state.StationDetailAction
 import com.ngapp.metanmobile.feature.stations.detail.state.StationDetailUiState
-import com.ngapp.metanmobile.feature.stations.detail.state.StationDetailUiState.Success
 import com.ngapp.metanmobile.feature.stations.detail.state.StationDetailUiState.Loading
+import com.ngapp.metanmobile.feature.stations.detail.state.StationDetailUiState.Success
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted.Companion.WhileSubscribed
@@ -71,7 +71,11 @@ class StationDetailViewModel @Inject constructor(
 
     fun triggerAction(action: StationDetailAction) {
         when (action) {
-            is StationDetailAction.UpdateStationFavorite -> onUpdateStationFavorite(action.stationCode, action.favorite)
+            is StationDetailAction.UpdateStationFavorite -> onUpdateStationFavorite(
+                action.stationCode,
+                action.favorite
+            )
+
             is StationDetailAction.ShareStation -> onShareStation(action.station)
         }
     }
@@ -117,6 +121,3 @@ private fun stationDetailUiState(
         )
     }
 }
-
-
-
