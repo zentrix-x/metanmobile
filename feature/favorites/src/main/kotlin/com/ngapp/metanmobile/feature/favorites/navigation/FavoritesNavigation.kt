@@ -28,10 +28,11 @@ import kotlinx.serialization.Serializable
 fun NavController.navigateToFavorites(navOptions: NavOptions) = navigate(route = FavoritesNavigation, navOptions)
 
 fun NavGraphBuilder.favoritesScreen(
-    onStationDetailClick: (String) -> Unit,
+    onNewsDetailClick: (String) -> Unit,
+    onShowBottomBar: (Boolean) -> Unit,
 ) {
     composable<FavoritesNavigation> {
-        FavoritesRoute(onStationDetailClick)
+        FavoritesRoute(onNewsDetailClick, onShowBottomBar)
     }
 }
 
